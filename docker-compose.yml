@@ -1,0 +1,20 @@
+services:
+  hermes:
+    build: .
+    container_name: hermes-agent
+    restart: unless-stopped
+    tty: true
+    stdin_open: true
+    ports:
+      - '127.0.0.1:8787:8787'
+    volumes:
+      - hermes_data:/home/hermes/.hermes
+      - /Users/vitomex/Documents/Projects:/workspace
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      - TZ=Europe/Rome
+      - HOME=/home/hermes
+    working_dir: /workspace
+
+volumes:
+  hermes_data:
